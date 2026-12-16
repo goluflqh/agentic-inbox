@@ -23,6 +23,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useSearchParams } from "react-router";
 import { formatListDate } from "shared/dates";
 import { Folders } from "shared/folders";
+import DomainFilterCombobox from "~/components/DomainFilterCombobox";
 import EmailQuickActions from "~/components/EmailQuickActions";
 import { highlightSearch, SearchMatchLabel } from "~/components/SearchMatch";
 import MailboxSplitView from "~/components/MailboxSplitView";
@@ -639,21 +640,15 @@ export default function AllEmailListRoute() {
 						))}
 					</div>
 					{domains.length > 1 && (
-						<div className="w-52">
-							<Select
-								aria-label="Domain filter"
+						<div className="w-56">
+							<DomainFilterCombobox
+								domains={domains}
 								value={domain}
-								onValueChange={(value) => {
-									if (value) setFilter({ domain: value });
-								}}
-							>
-								<Select.Option value="all">All domains</Select.Option>
-								{domains.map((item) => (
-									<Select.Option key={item} value={item}>
-										{item}
-									</Select.Option>
-								))}
-							</Select>
+								onChange={(value) => setFilter({ domain: value })}
+								allLabel="All Domains"
+								ariaLabel="Domain filter"
+								align="left"
+							/>
 						</div>
 					)}
 					{isTrashFolder && totalCount > 0 && (
